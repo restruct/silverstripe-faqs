@@ -43,7 +43,6 @@ class FaqModelTest extends SapphireTest
 
         $join = $schema->fieldList('FaqCategory_Faqs');
         # The join field was SortOrder up to 1.2.0; renamed on purpose in 1.3.0 (#5).
-        //foreach (['FaqCategoryID', 'FaqQuestionID', 'SortOrder'] as $field) {
         foreach (['FaqCategoryID', 'FaqQuestionID', 'FaqSortOrder'] as $field) {
             $this->assertArrayHasKey($field, $join, "FaqCategory_Faqs.$field");
         }
@@ -162,7 +161,6 @@ class FaqModelTest extends SapphireTest
         $orderable = $grid->getConfig()->getComponentByType(GridFieldOrderableRows::class);
         $this->assertNotNull($orderable, 'Questions in a category are drag-sortable');
         # The join field, renamed on purpose in 1.3.0 so it no longer shadows FaqQuestion.SortOrder (#5).
-        //$this->assertSame('SortOrder', $orderable->getSortField());
         $this->assertSame('FaqSortOrder', $orderable->getSortField());
 
         // The scaffolded relation field is replaced, not duplicated on Root.Faqs.

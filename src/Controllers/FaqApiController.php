@@ -79,9 +79,7 @@ class FaqApiController extends Controller
 
         // Increment view count
         # Read-add-write lost increments when two views of one question overlapped (both read the
-        # same value), and write() bumped LastEdited on every view (#3):
-        //$faq->ViewCount = $faq->ViewCount ? $faq->ViewCount + 1 : 1;
-        //$faq->write();
+        # same value), and write() bumped LastEdited on every view (#3).
         # Extension point, called once the question is known and before this view is counted.
         $this->extend('onBeforeIncrementView', $faq);
 

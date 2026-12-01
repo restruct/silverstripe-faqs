@@ -54,7 +54,6 @@ class FaqCategory extends DataObject
      */
     private static $many_many_extraFields = [
         'Faqs' => [
-            //'SortOrder' => 'Int',
             'FaqSortOrder' => 'Int',
         ],
     ];
@@ -94,7 +93,6 @@ class FaqCategory extends DataObject
         // Add sortable GridField for FAQ Questions
         $config = GridFieldConfig_RelationEditor::create();
         # The join field, not FaqQuestion.SortOrder: see $many_many_extraFields (#5).
-        //$config->addComponent(GridFieldOrderableRows::create('SortOrder'));
         $config->addComponent(GridFieldOrderableRows::create('FaqSortOrder'));
 
         $gridField = GridField::create(

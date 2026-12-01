@@ -7,8 +7,6 @@ use Restruct\FAQ\PageControllers\FAQPageController;
 // ArrayList/ArrayData are no longer imported: Silverstripe 6 moved them (ORM\ArrayList ->
 // Model\List\ArrayList, View\ArrayData -> Model\ArrayData) and left no alias behind, so the
 // class is resolved per major - see createArrayList()/createArrayData().
-//use SilverStripe\ORM\ArrayList;
-//use SilverStripe\View\ArrayData;
 use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\DataObject;
 use Restruct\FAQ\Model\FaqCategory;
@@ -146,10 +144,7 @@ class FAQPage extends Page
         }
 
         // A question in two of the selected categories came back twice when this list was the
-        // filter-through-the-join query itself:
-        //return FaqQuestion::get()
-        //    ->filter('FaqCategories.ID', $categoryIDs)
-        //    ->sort('SortOrder ASC');
+        // filter-through-the-join query itself.
         // So the join only collects the IDs, and the list returned is a plain one on
         // FaqQuestion, sorted by the question's own SortOrder as before.
         $faqIDs = FaqQuestion::get()
@@ -177,14 +172,12 @@ class FAQPage extends Page
         foreach ($categories as $category) {
             // 'SortOrder' alone resolves to FaqQuestion.SortOrder, not to the category's own
             // order, so dragging questions in a category's GridField (which writes the join
-            // table's SortOrder) never changed the page:
-            //$faqs = $category->Faqs()->sort('SortOrder ASC');
+            // table's SortOrder) never changed the page.
             // The join table's FaqSortOrder leads; the question's own SortOrder breaks ties,
             // which keeps the old order for a category whose questions were never dragged (all 0).
             // The join field was called SortOrder up to 1.2.0 (see FaqCategory::$many_many_extraFields, #5).
             $faqs = $category->Faqs();
             $faqs = $faqs->orderBy(sprintf(
-                //'"%1$s"."SortOrder" ASC, "%2$s"."SortOrder" ASC, "%2$s"."ID" ASC',
                 '"%1$s"."FaqSortOrder" ASC, "%2$s"."SortOrder" ASC, "%2$s"."ID" ASC',
                 $faqs->getJoinTable(),
                 // Looked up rather than hard-coded: table_name is config a project can change.

@@ -50,8 +50,7 @@
         formData.append(tokenName, securityToken);
 
         // Send AJAX request to dedicated API endpoint
-        // A fixed root path missed the endpoint on a site installed in a subdirectory (#2):
-        //fetch('/faq-api/incrementView', {
+        // A fixed root path missed the endpoint on a site installed in a subdirectory (#2).
         fetch(trackingUrl(button), {
             method: 'POST',
             body: formData,
